@@ -1,3 +1,4 @@
+import CertificatesPanel from './CertificatesPanel'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useEffect } from 'react'
 import { profile } from '../profile'
@@ -40,32 +41,6 @@ function HeroPanel() {
       <div className="mt-10 bg-blue-900/50 rounded-3xl p-5 md:p-8">
         <TechScroller />
       </div>
-    </div>
-  )
-}
-
-function CertificatesPanel() {
-  return (
-    <div className="text-gray-950">
-      <p className="text-xs font-bold tracking-widest uppercase mb-4">Certificates</p>
-      <h2 className="text-4xl md:text-5xl font-black tracking-tight">Oracle Cloud</h2>
-      <div className="grid sm:grid-cols-2 gap-4 my-7">
-        <div className="bg-white/80 rounded-2xl p-6">
-          <h3 className="text-xl font-bold">Oracle Cloud Success Navigator Essentials</h3>
-        </div>
-        <div className="bg-white/80 rounded-2xl p-6">
-          <h3 className="text-xl font-bold">Oracle Fusion Cloud Applications</h3>
-          <ul className="mt-3 space-y-1">
-            <li>Customer Experience (CX)</li>
-            <li>Enterprise Resource Planning (ERP)</li>
-            <li>Human Capital Management (HCM)</li>
-            <li>Supply Chain Management (SCM)</li>
-          </ul>
-        </div>
-      </div>
-      <a className="font-bold underline underline-offset-4" href={profile.linkedin} target="_blank" rel="noreferrer">
-        See credentials on LinkedIn ↗
-      </a>
     </div>
   )
 }

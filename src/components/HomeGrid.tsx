@@ -16,7 +16,7 @@ const panels = [
   },
   {
     id: 'certificates', label: 'Certificates', title: 'Oracle Cloud', icon: FiAward,
-    text: 'Success Navigator Essentials and four Fusion Cloud application areas.',
+    text: 'Four Fusion Cloud certifications and a Success Navigator course certificate.',
     color: 'bg-linear-to-br from-orange-200 via-orange-300 to-amber-300',
   },
   {
@@ -28,7 +28,6 @@ const panels = [
 
 const selectedWork = [
   ['SmartDesk AI', 'Support chat with citations'],
-  ['JobRadar AI', 'Job matching and ranking'],
   ['Pixel Studio', 'AI design reviews'],
 ]
 
@@ -61,15 +60,15 @@ export default function HomeGrid({ setExpanded }: HomeGridProps) {
         </span>
       </motion.button>
 
-      <motion.button
+      <motion.div
         layoutId="projects"
-        onClick={() => setExpanded('projects')}
         className={card + ' md:col-span-3 lg:col-span-1 bg-linear-to-br from-slate-900 via-slate-900 to-indigo-950 text-white justify-between gap-6'}
       >
+        <button onClick={() => setExpanded('projects')} className="flex flex-col gap-5 cursor-pointer text-left">
         <span className="flex justify-between items-center text-3xl font-bold tracking-tight">
           Projects {arrow}
         </span>
-        <span className="grid gap-4 md:grid-cols-3 lg:grid-cols-1">
+        <span className="grid gap-4 md:grid-cols-2 lg:grid-cols-1">
           {selectedWork.map(([name, purpose], index) => (
             <span key={name} className="flex items-start gap-3 border-t border-white/15 pt-4">
               <span className="font-mono text-sm text-indigo-300 pt-1">0{index + 1}</span>
@@ -81,7 +80,9 @@ export default function HomeGrid({ setExpanded }: HomeGridProps) {
           ))}
         </span>
         <span className="text-indigo-200 text-sm font-semibold">Browse all projects →</span>
-      </motion.button>
+        </button>
+        <a href="?demo=pixel-studio" className="inline-flex self-start items-center gap-2 rounded-full bg-violet-200 hover:bg-white text-slate-950 px-4 py-2 font-bold text-sm">Try Pixel Studio {arrow}</a>
+      </motion.div>
 
       {panels.map(({id, label, title, text, icon: Icon, color}) => (
         <motion.button key={id} layoutId={id} onClick={() => setExpanded(id)}

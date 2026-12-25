@@ -36,7 +36,7 @@ type Project = {
 }
 
 // 👉 เพิ่มโปรเจกต์ที่นี่
-const PROJECTS: Project[] = [
+const ALL_PROJECTS: Project[] = [
   {
     id: 'smartdesk-ai',
     title: 'SmartDesk AI',
@@ -63,30 +63,6 @@ const PROJECTS: Project[] = [
     previewLabel: 'RAG · SaaS',
   },
   {
-    id: 'jobradar-ai',
-    title: 'JobRadar AI',
-    tagline: 'A shortlist of jobs with reasons in Thai',
-    description:
-      'I built a Node.js tool that compares remote job listings with a candidate profile. It ranks roles by skills, seniority, interests and location, then explains each match in Thai.',
-    category: 'AUTOMATION',
-    status: 'source',
-    year: '2026',
-    tags: [
-      { label: 'Node.js', icon: <SiNodedotjs /> },
-      { label: 'Playwright', icon: <FiCode /> },
-      { label: 'Claude AI', icon: <SiClaude /> },
-      { label: 'GitHub Actions', icon: <SiGithubactions /> },
-    ],
-    repo: 'https://github.com/PuriphatXXVII/jobradar-ai',
-    highlights: [
-      'Collected postings with Playwright and generated a shortlist of 10 roles from 68 postings in a sample run.',
-      'Designed a JSON schema for two Claude models to score each listing. Differences greater than 15 points are flagged for review.',
-      'Added keyword scoring for runs without an API key and a manual GitHub Actions workflow.',
-    ],
-    theme: 'amber',
-    previewLabel: 'Multi-Agent · AI',
-  },
-  {
     id: 'pixel-studio',
     title: 'Pixel Studio',
     tagline: 'Prompt engineering for visual UI reviews',
@@ -111,12 +87,37 @@ const PROJECTS: Project[] = [
     theme: 'violet',
     previewLabel: 'Multi-Model · AI',
     cover: pxStudio,
+    tile: pxCritic,
     gallery: [
       { tag: 'Model Battle', src: pxCover, caption: 'Models respond to the same brief for a side-by-side review' },
       { tag: 'Model Battle', src: pxBoard, caption: 'Persistent leaderboard — win-rate tracked across every run' },
       { tag: 'Critic loop', src: pxCritic, caption: 'The vision model scores the rendered screenshot 8/10' },
       { tag: 'Critic loop', src: pxComponent, caption: 'A generated Thai login form, rendered full-screen' },
     ],
+  },
+  {
+    id: 'jobradar-ai',
+    title: 'JobRadar AI',
+    tagline: 'A shortlist of jobs with reasons in Thai',
+    description:
+      'I built a Node.js tool that compares remote job listings with a candidate profile. It ranks roles by skills, seniority, interests and location, then explains each match in Thai.',
+    category: 'AUTOMATION',
+    status: 'source',
+    year: '2026',
+    tags: [
+      { label: 'Node.js', icon: <SiNodedotjs /> },
+      { label: 'Playwright', icon: <FiCode /> },
+      { label: 'Claude AI', icon: <SiClaude /> },
+      { label: 'GitHub Actions', icon: <SiGithubactions /> },
+    ],
+    repo: 'https://github.com/PuriphatXXVII/jobradar-ai',
+    highlights: [
+      'Collected postings with Playwright and generated a shortlist of 10 roles from 68 postings in a sample run.',
+      'Designed a JSON schema for two Claude models to score each listing. Differences greater than 15 points are flagged for review.',
+      'Added keyword scoring for runs without an API key and a manual GitHub Actions workflow.',
+    ],
+    theme: 'amber',
+    previewLabel: 'Multi-Agent · AI',
   },
   {
     id: 'flashcard-hsk',
@@ -190,6 +191,10 @@ const PROJECTS: Project[] = [
     previewLabel: 'Portfolio · 2026',
   },
 ]
+
+// Hide a project without deleting its record or repository.
+const hiddenIds = new Set(['flashcard-hsk', 'ai-cicd-monitor'])
+const PROJECTS = ALL_PROJECTS.filter(project => !hiddenIds.has(project.id))
 
 const FILTERS = ['ALL', 'AI', 'WEB', 'AUTOMATION'] as const
 type Filter = (typeof FILTERS)[number]
@@ -287,7 +292,7 @@ function ProjectTile({ project, onSelect }: { project: Project; onSelect: () => 
       </span>
 
       {/* bottom overlay with title */}
-      <div className="absolute bottom-0 left-0 right-0 p-4 bg-linear-to-t from-black/85 via-black/40 to-transparent z-10">
+      <div className="absolute bottom-0 left-0 right-0 p-4 bg-linear-to-t from-black/95 via-black/80 to-transparent z-10">
         <h3 className="text-white font-bold text-base md:text-lg drop-shadow leading-tight">
           {project.title}
         </h3>
@@ -376,6 +381,12 @@ function ProjectDetail({ project, onBack }: { project: Project; onBack: () => vo
       <p className={`mt-2 text-base md:text-lg font-semibold ${theme.accent}`}>{project.tagline}</p>
 
       <p className="text-gray-300 text-base mt-5 leading-relaxed max-w-2xl">{project.description}</p>
+
+      {project.id === 'pixel-studio' && (
+        <a href="?demo=pixel-studio" className="mt-5 inline-flex items-center gap-2 rounded-full px-5 py-3 font-bold bg-violet-200 text-slate-950 hover:bg-white">
+          Try the interactive sample <FiArrowUpRight />
+        </a>
+      )}
 
       {/* Tags */}
       <div className="flex flex-wrap gap-2 mt-6">
@@ -547,7 +558,7 @@ function ProjectGrid({
       </div>
 
       {/* Tiles */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {projects.map((p, i) => (
           <motion.div
             key={p.id}
@@ -559,27 +570,11 @@ function ProjectGrid({
           </motion.div>
         ))}
 
-        {/* Coming-soon tile */}
-        {filter === 'ALL' && (
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: projects.length * 0.06 }}
-            className="relative rounded-2xl overflow-hidden aspect-4/3 bg-linear-to-br from-gray-700 to-gray-800 border-2 border-dashed border-gray-600 flex flex-col items-center justify-center p-6 text-center"
-          >
-            <FiArrowUpRight size={32} className="text-gray-400 mb-3" />
-            <p className="text-gray-300 font-bold text-base">Explore the code</p>
-            <a
-              href="https://github.com/PuriphatXXVII"
-              target="_blank"
-              rel="noreferrer"
-              className="text-gray-500 hover:text-white text-xs mt-2 underline-offset-2 hover:underline transition"
-            >
-              Browse GitHub →
-            </a>
-          </motion.div>
-        )}
       </div>
+      <a href="https://github.com/PuriphatXXVII" target="_blank" rel="noreferrer"
+        className="mt-6 inline-flex gap-2 items-center text-slate-300 hover:text-white">
+        Browse GitHub <FiArrowUpRight />
+      </a>
 
       {projects.length === 0 && filter !== 'ALL' && (
         <p className="text-gray-500 text-sm italic mt-6 text-center">

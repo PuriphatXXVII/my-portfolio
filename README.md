@@ -40,9 +40,7 @@
 
 - 💬 **SmartDesk AI** — RAG customer-support SaaS (มีหน้าเว็บแนะนำระบบ)
 - 📡 **JobRadar AI** — เครื่องมือจัดอันดับประกาศงานตามโปรไฟล์
-- 🎨 **Pixel Studio** — สนาม AI หลายโมเดลแข่งกันออกแบบ UI + วิจารณ์งานตัวเอง
-- 🀄 **FlashCard** — แอปเรียนศัพท์จีน (HSK) เสริมด้วย Gemini AI
-- 🤖 **AI-Powered CI/CD Monitor** — ต้นแบบวิเคราะห์ตัวอย่างข้อผิดพลาดจาก CI ด้วย Claude และแจ้งผ่าน Discord
+- 🎨 **Pixel Studio** — [เดโมแบบโต้ตอบ](https://puriphatxxvii.github.io/my-portfolio/?demo=pixel-studio) สำหรับทดลองตรวจและเปรียบเทียบ UI โดยใช้ข้อมูลตัวอย่าง ไม่ต้องใช้ API key
 
 ---
 
