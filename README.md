@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🪪 BrownieCookies — Portfolio
+# 🪪 Puriphat Srikamnoi — Portfolio
 
 เว็บ Portfolio ส่วนตัว ออกแบบและพัฒนาเองทั้งหมด
 
@@ -14,7 +14,7 @@
 
 ## 👋 เกี่ยวกับผม
 
-สวัสดีครับ ผมชื่อ **ภูริภัทร ศรีคำน้อย (ยีนส์)** — นักศึกษาสาขาวิทยาการคอมพิวเตอร์ที่ **มหาวิทยาลัยกรุงเทพ** (คณะเทคโนโลยีสารสนเทศและนวัตกรรม)
+สวัสดีครับ ผมชื่อ **ภูริภัทร ศรีคำน้อย (ยีนส์)** — Software Developer และ Prompt Engineer ที่เรียนครบทุกวิชาในสาขาวิทยาการคอมพิวเตอร์ **มหาวิทยาลัยกรุงเทพ** และอยู่ระหว่างรอผลการเรียน (คณะเทคโนโลยีสารสนเทศและนวัตกรรม)
 
 ผมสนใจสาย **AI Automation** เป็นพิเศษ — ชอบนำความสามารถของ AI มาผสานเข้ากับเว็บแอปและระบบอัตโนมัติ เพื่อเปลี่ยนงานที่ซับซ้อนให้กลายเป็นโซลูชันที่เรียบง่ายและทำงานได้จริง พอร์ตนี้รวบรวมโปรเจกต์ที่ผมสร้างเอง ตั้งแต่ RAG SaaS ไปจนถึงระบบ multi-agent AI
 
@@ -38,11 +38,11 @@
 
 ## 📂 ผลงานที่อยู่ในพอร์ต
 
-- 💬 **SmartDesk AI** — RAG customer-support SaaS (มี Live demo)
-- 📡 **JobRadar AI** — ทีม AI agent หางานให้อัตโนมัติทุกวัน
+- 💬 **SmartDesk AI** — RAG customer-support SaaS (มีหน้าเว็บแนะนำระบบ)
+- 📡 **JobRadar AI** — เครื่องมือจัดอันดับประกาศงานตามโปรไฟล์
 - 🎨 **Pixel Studio** — สนาม AI หลายโมเดลแข่งกันออกแบบ UI + วิจารณ์งานตัวเอง
 - 🀄 **FlashCard** — แอปเรียนศัพท์จีน (HSK) เสริมด้วย Gemini AI
-- 🤖 **AI-Powered CI/CD Monitor** — ตรวจจับ pipeline ล่ม + วิเคราะห์ด้วย Claude
+- 🤖 **AI-Powered CI/CD Monitor** — ต้นแบบวิเคราะห์ตัวอย่างข้อผิดพลาดจาก CI ด้วย Claude และแจ้งผ่าน Discord
 
 ---
 
@@ -66,7 +66,9 @@ npm run deploy
 
 ## 📫 ติดต่อผม
 
-[![Email](https://img.shields.io/badge/Email-puriphat.srik%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:puriphat.srik@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/puriphat-srikamnoi-9a8b49387/)
+
+[![Email](https://img.shields.io/badge/Email-Puriphat.srik%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:Puriphat.srik@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-PuriphatXXVII-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/PuriphatXXVII)
 
 <div align="center">

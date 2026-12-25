@@ -15,7 +15,7 @@ export default defineConfig({
         name: 'Puriphat Srikamnoi — Portfolio',
         short_name: 'PS Portfolio',
         description:
-          'Portfolio of Puriphat Srikamnoi — Computer Science student in Bangkok building full-stack apps and AI automation tools.',
+          'Portfolio of Puriphat Srikamnoi — Software Developer and Prompt Engineer building web applications, retrieval tools and AI evaluation workflows.',
         theme_color: '#2563eb',
         background_color: '#ffffff',
         display: 'standalone',

@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FaPython, FaJava, FaHtml5, FaCss3Alt, FaReact, FaNodeJs, FaDocker, FaGitAlt, FaRobot, FaDatabase, FaPlay, FaPause, FaTheaterMasks } from 'react-icons/fa';
 import { SiTypescript, SiJavascript, SiSharp, SiNextdotjs, SiVite, SiTailwindcss, SiDotnet, SiExpress, SiSocketdotio, SiMongodb, SiPostgresql, SiGithubactions, SiFastapi, SiSupabase, SiVercel, SiRailway, SiRedis, SiClerk, SiAnthropic, SiOpenai, SiGooglegemini, SiVitest, SiMistralai } from 'react-icons/si';
@@ -11,7 +11,7 @@ const techGroups = [
   { title: 'Backend', items: ['FastAPI', 'Node.js', 'Express', '.NET Backend', 'Socket.io', 'Clerk'] },
   { title: 'Database', items: ['PostgreSQL', 'MongoDB', 'SQL', 'Redis'] },
   { title: 'Cloud & DevOps', items: ['Vercel', 'Railway', 'Supabase', 'GitHub Actions', 'Docker', 'Playwright', 'Vitest', 'Git', 'VS Code'] },
-  { title: 'AI', items: ['Claude AI', 'Anthropic API', 'OpenAI API', 'Gemini API', 'DeepSeek API', 'OpenRouter', 'Mistral AI', 'Voyage AI', 'Prompt Engineering'] }
+  { title: 'AI', items: ['RAG', 'Prompt evaluation', 'Structured outputs', 'Claude AI', 'Anthropic API', 'OpenAI API', 'Gemini API', 'DeepSeek API', 'OpenRouter', 'Mistral AI', 'Voyage AI', 'Prompt Engineering'] }
 ];
 
 const getIcon = (tech: string) => {
@@ -55,6 +55,9 @@ const getIcon = (tech: string) => {
     case 'DeepSeek API':
     case 'OpenRouter':
     case 'Voyage AI':
+    case 'RAG':
+    case 'Prompt evaluation':
+    case 'Structured outputs':
     case 'Prompt Engineering': return <FaRobot className="text-indigo-500 text-lg" />;
     default: return <span className="w-2 h-2 rounded-full bg-gray-400"></span>;
   }
@@ -70,14 +73,10 @@ const displayRow2 = [...row2, ...row2];
 
 export default function TechScroller() {
   const [showAll, setShowAll] = useState(false);
-  const [mounted, setMounted] = useState(false);
   
   // === สร้าง State สำหรับควบคุมการหยุด/เล่นแอนิเมชัน ===
   const [isPaused, setIsPaused] = useState(false); 
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   return (
     <div className="w-full mt-4">
@@ -154,7 +153,7 @@ export default function TechScroller() {
         </div>
       </div>
 
-      {mounted && createPortal(
+      {createPortal(
         <AnimatePresence>
           {showAll && (
             <div className="fixed inset-0 z-9999 flex items-center justify-center p-4">

@@ -1,78 +1,39 @@
-import type { ReactNode } from 'react'
+import { profile } from '../profile'
 
-// === AboutPanel — เนื้อหาด้านในของ modal เมื่อกดการ์ด About ===
 export default function AboutSection() {
   return (
     <div className="text-gray-900">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
-        {/* === LEFT: hero text + quote + info === */}
-        <div className="lg:col-span-2">
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-black mb-3 leading-[0.95] tracking-tight">
-            <span className="text-gray-400">Hi, I'm</span>{' '}
-            <span className="text-gray-900">Puriphat</span>
-          </h2>
-          <p className="text-gray-500 text-xl md:text-2xl mb-8 font-bold">
-            Full Stack &amp; AI Developer
+      <p className="text-blue-700 uppercase tracking-widest font-bold text-xs mb-4">About me</p>
+      <h2 className="text-4xl md:text-6xl font-black tracking-tight">{profile.name}</h2>
+      <p className="text-gray-600 text-xl mt-3 font-semibold">{profile.roles.join(' & ')}</p>
+      <div className="grid lg:grid-cols-5 gap-6 mt-8">
+        <div className="lg:col-span-3 text-lg leading-relaxed space-y-5">
+          <p>
+            I build web applications with TypeScript, React and Python. I’m especially interested in how
+            people check an AI response before acting on it.
           </p>
-
-          <p className="text-gray-700 text-base md:text-lg mb-2 leading-relaxed max-w-2xl">
-            Computer Science student at Bangkok University, specializing in full-stack development
-            and AI automation within the School of Information Technology and Innovation. Dedicated
-            to building intelligent systems that automate workflows and turn complex problems into
-            elegant, real-world solutions.
+          <p>
+            In SmartDesk AI, I built a chat widget that shows the documents behind an answer.
+            In JobRadar AI, I flag job listings for a second look when two models disagree about the fit.
           </p>
-
-          <blockquote className="border-l-4 border-blue-500 pl-6 py-2 italic text-gray-600 text-lg md:text-xl my-10 max-w-2xl leading-relaxed">
-            "I am dedicated to crafting intelligent digital experiences that automate repetitive
-            tasks, enabling individuals and businesses to focus on strategic growth."
-          </blockquote>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <InfoCard label="Age" value="23 years old" />
-            <InfoCard label="Status" value="CS Student" />
-            <InfoCard label="Interests" value={"AI‑Automation, Full‑Stack"} />
-          </div>
+          <h3 className="font-bold text-xl">Frontend development and UI design</h3>
+          <p>
+            For a transformer health assessment prototype for the Electricity Generating Authority
+            of Thailand (EGAT), I designed and built screens for reviewing equipment records,
+            checking health indicators and planning maintenance.
+          </p>
         </div>
-
-        {/* === RIGHT: work + education === */}
-        <aside className="lg:col-span-1 space-y-9">
-          <SectionBlock title="Work Experience">
-            <p className="text-gray-500 text-sm italic leading-relaxed">
-              Open to internships and junior software roles. Real experience will land here soon —
-              in the meantime, check my GitHub for the latest builds.
-            </p>
-          </SectionBlock>
-
-          <SectionBlock title="Education">
-            <p className="text-gray-500 text-xs mb-1 font-medium">2022 — Present</p>
-            <p className="text-gray-900 font-bold text-lg leading-tight">Computer Science</p>
-            <p className="text-blue-600 text-sm font-semibold mt-1">Bangkok University</p>
-            <p className="text-gray-500 text-sm italic mt-0.5">
-              School of Information Technology and Innovation
-            </p>
-          </SectionBlock>
+        <aside className="lg:col-span-2 rounded-3xl bg-white p-6 self-start">
+          <h3 className="font-bold text-xl">Education</h3>
+          <p className="mt-3 text-blue-700 font-semibold">Bangkok University</p>
+          <p className="font-medium">B.Sc. in Computer Science</p>
+          <p className="mt-1 text-gray-600">School of Information Technology and Innovation</p>
+          <p className="mt-3 text-gray-600">2022 – 2026</p>
+          <p className="mt-1">{profile.educationStatus}</p>
+          <h3 className="mt-6 font-bold text-xl">Languages</h3>
+          <p className="mt-2">Thai (native), English (fluent)</p>
         </aside>
       </div>
-    </div>
-  )
-}
-
-function InfoCard({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="bg-white border border-gray-200 rounded-2xl px-5 py-3.5 shadow-sm">
-      <p className="text-gray-400 text-[10px] uppercase tracking-[0.2em] font-bold">{label}</p>
-      <p className="text-gray-900 font-bold mt-1 text-sm">{value}</p>
-    </div>
-  )
-}
-
-function SectionBlock({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div>
-      <p className="text-gray-400 text-[10px] uppercase tracking-[0.3em] font-bold mb-3">
-        {title}
-      </p>
-      <div>{children}</div>
     </div>
   )
 }
