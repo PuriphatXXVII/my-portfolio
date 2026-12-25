@@ -26,9 +26,9 @@ function HeroPanel() {
             {profile.roles.map(role => <span className="block" key={role}>{role}</span>)}
           </h2>
           <p className="text-base md:text-lg mb-6 max-w-xl leading-relaxed">
-            I work with React, TypeScript and Python. In Pixel Studio, I built a workflow
-            that renders a UI, asks a vision model to check it against the brief and uses
-            the feedback to revise the design.
+            I work with React, TypeScript and Python. In SmartDesk AI, I built a chat widget
+            that cites the source of each answer. In JobRadar AI, I designed prompts that
+            explain in Thai how a job matches a candidate’s skills.
           </p>
           <a href={profile.github} target="_blank" rel="noreferrer"
             className="inline-block bg-white text-blue-700 font-bold px-6 py-3 rounded-full hover:bg-blue-50">
@@ -50,7 +50,8 @@ export default function ExpandedModal({ expanded, closeCard }: ModalProps) {
   useEffect(() => {
     if (!expanded) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeCard()
+      // A native dialog handles its own Escape and restores focus to the preview.
+      if (e.key === 'Escape' && !e.repeat && !e.defaultPrevented && !document.querySelector('dialog[open]')) closeCard()
     }
     window.addEventListener('keydown', onKey)
     const prev = document.body.style.overflow
@@ -122,7 +123,7 @@ export default function ExpandedModal({ expanded, closeCard }: ModalProps) {
               {expanded === 'projects' && <ProjectsSection />}
               {expanded === 'about' && <AboutSection />}
               {expanded === 'connect' && <ConnectSection />}
-              {expanded === 'certificates' && <CertificatesPanel />}
+              {expanded === 'certificates' && <CertificatesPanel onBackToPortfolio={closeCard} />}
             </div>
           </motion.div>
         </div>

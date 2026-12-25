@@ -40,7 +40,6 @@
 
 - 💬 **SmartDesk AI** — RAG customer-support SaaS (มีหน้าเว็บแนะนำระบบ)
 - 📡 **JobRadar AI** — เครื่องมือจัดอันดับประกาศงานตามโปรไฟล์
-- 🎨 **Pixel Studio** — [เดโมแบบโต้ตอบ](https://puriphatxxvii.github.io/my-portfolio/?demo=pixel-studio) สำหรับทดลองตรวจและเปรียบเทียบ UI โดยใช้ข้อมูลตัวอย่าง ไม่ต้องใช้ API key
 
 ---
 

@@ -2,15 +2,8 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import type { ReactNode } from 'react'
 import { FaGithub, FaPython, FaDiscord } from 'react-icons/fa'
-import { SiClaude, SiFastapi, SiGithubactions, SiNextdotjs, SiNodedotjs, SiPostgresql, SiReact, SiTypescript, SiTailwindcss, SiVite, SiOpenai, SiGooglegemini, SiExpo, SiSupabase } from 'react-icons/si'
+import { SiClaude, SiFastapi, SiGithubactions, SiNextdotjs, SiNodedotjs, SiPostgresql, SiReact, SiTypescript, SiTailwindcss, SiVite, SiGooglegemini, SiExpo, SiSupabase } from 'react-icons/si'
 import { FiArrowLeft, FiArrowUpRight, FiExternalLink, FiCode, FiMaximize2 } from 'react-icons/fi'
-
-// Pixel Studio screenshots
-import pxCover from '../assets/Pixelstudio/Modelbattle1.jpg'
-import pxBoard from '../assets/Pixelstudio/Modelbattle2.jpg'
-import pxStudio from '../assets/Pixelstudio/Criticloop1.jpg'
-import pxCritic from '../assets/Pixelstudio/Criticloop2.jpg'
-import pxComponent from '../assets/Pixelstudio/Criticloop3.jpg'
 
 type Category = 'AI' | 'WEB' | 'AUTOMATION'
 type Status = 'live' | 'in-progress' | 'source' | 'prototype'
@@ -61,39 +54,6 @@ const ALL_PROJECTS: Project[] = [
     ],
     theme: 'rose',
     previewLabel: 'RAG · SaaS',
-  },
-  {
-    id: 'pixel-studio',
-    title: 'Pixel Studio',
-    tagline: 'Prompt engineering for visual UI reviews',
-    description:
-      'I designed prompts for two different tasks. One model builds a UI component from a brief. A vision model reviews a screenshot of the result and suggests specific changes.',
-    category: 'AI',
-    status: 'source',
-    year: '2026',
-    tags: [
-      { label: 'Next.js', icon: <SiNextdotjs /> },
-      { label: 'Claude Vision', icon: <SiClaude /> },
-      { label: 'OpenAI', icon: <SiOpenai /> },
-      { label: 'Gemini', icon: <SiGooglegemini /> },
-      { label: 'Playwright', icon: <FiCode /> },
-    ],
-    repo: 'https://github.com/PuriphatXXVII/pixel-studio',
-    highlights: [
-      'Captured each design with Playwright and evaluated spacing, visual hierarchy and contrast.',
-      'Passed the feedback into the next prompt. The command-line workflow stops at 8 out of 10 or after three rounds.',
-      'Compared models on the same brief and tracked scores and win rates across runs.',
-    ],
-    theme: 'violet',
-    previewLabel: 'Multi-Model · AI',
-    cover: pxStudio,
-    tile: pxCritic,
-    gallery: [
-      { tag: 'Model Battle', src: pxCover, caption: 'Models respond to the same brief for a side-by-side review' },
-      { tag: 'Model Battle', src: pxBoard, caption: 'Persistent leaderboard — win-rate tracked across every run' },
-      { tag: 'Critic loop', src: pxCritic, caption: 'The vision model scores the rendered screenshot 8/10' },
-      { tag: 'Critic loop', src: pxComponent, caption: 'A generated Thai login form, rendered full-screen' },
-    ],
   },
   {
     id: 'jobradar-ai',
@@ -382,12 +342,6 @@ function ProjectDetail({ project, onBack }: { project: Project; onBack: () => vo
 
       <p className="text-gray-300 text-base mt-5 leading-relaxed max-w-2xl">{project.description}</p>
 
-      {project.id === 'pixel-studio' && (
-        <a href="?demo=pixel-studio" className="mt-5 inline-flex items-center gap-2 rounded-full px-5 py-3 font-bold bg-violet-200 text-slate-950 hover:bg-white">
-          Try the interactive sample <FiArrowUpRight />
-        </a>
-      )}
-
       {/* Tags */}
       <div className="flex flex-wrap gap-2 mt-6">
         {project.tags.map((t) => (
@@ -558,7 +512,7 @@ function ProjectGrid({
       </div>
 
       {/* Tiles */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {projects.map((p, i) => (
           <motion.div
             key={p.id}

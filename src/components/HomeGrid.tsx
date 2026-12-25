@@ -28,7 +28,7 @@ const panels = [
 
 const selectedWork = [
   ['SmartDesk AI', 'Support chat with citations'],
-  ['Pixel Studio', 'AI design reviews'],
+  ['JobRadar AI', 'Job matching with Thai explanations'],
 ]
 
 const card = 'group flex flex-col text-left rounded-[2rem] p-6 lg:p-8 cursor-pointer relative overflow-hidden focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-indigo-600'
@@ -53,18 +53,18 @@ export default function HomeGrid({ setExpanded }: HomeGridProps) {
           </span>
         </span>
         <span className="max-w-lg text-base text-blue-50 leading-relaxed">
-          I build web apps and design prompts that help people check AI answers, compare jobs and review interfaces.
+          I build web apps and design prompts that help people verify AI answers and compare job listings.
         </span>
         <span className="inline-flex self-start gap-2 items-center rounded-full bg-white text-indigo-800 font-bold px-5 py-3 text-sm">
           Explore my skills {arrow}
         </span>
       </motion.button>
 
-      <motion.div
+      <motion.button
         layoutId="projects"
+        onClick={() => setExpanded('projects')}
         className={card + ' md:col-span-3 lg:col-span-1 bg-linear-to-br from-slate-900 via-slate-900 to-indigo-950 text-white justify-between gap-6'}
       >
-        <button onClick={() => setExpanded('projects')} className="flex flex-col gap-5 cursor-pointer text-left">
         <span className="flex justify-between items-center text-3xl font-bold tracking-tight">
           Projects {arrow}
         </span>
@@ -80,9 +80,7 @@ export default function HomeGrid({ setExpanded }: HomeGridProps) {
           ))}
         </span>
         <span className="text-indigo-200 text-sm font-semibold">Browse all projects →</span>
-        </button>
-        <a href="?demo=pixel-studio" className="inline-flex self-start items-center gap-2 rounded-full bg-violet-200 hover:bg-white text-slate-950 px-4 py-2 font-bold text-sm">Try Pixel Studio {arrow}</a>
-      </motion.div>
+      </motion.button>
 
       {panels.map(({id, label, title, text, icon: Icon, color}) => (
         <motion.button key={id} layoutId={id} onClick={() => setExpanded(id)}
